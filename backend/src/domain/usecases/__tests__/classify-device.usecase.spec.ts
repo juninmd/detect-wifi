@@ -58,4 +58,13 @@ describe('ClassifyDeviceUseCase', () => {
 
     expect(result.category).toBe(DeviceCategory.UNKNOWN);
   });
+
+  it('should classify a device without vendor as unknown', async () => {
+    const device = new Device('5', '00:11:22:33:44:99', '192.168.1.5', '', false, false, 'unknown', new Date());
+    mockDeviceRepository.findByMacAddress.mockResolvedValue(device);
+
+    const result = await useCase.execute('00:11:22:33:44:99');
+
+    expect(result.category).toBe(DeviceCategory.UNKNOWN);
+  });
 });
