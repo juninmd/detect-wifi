@@ -1,5 +1,5 @@
 import { SqliteSightingRepository, SqlDatabase, SqlStatement } from '../sqlite-sighting.repository';
-import Database = require('better-sqlite3');
+import Database from 'better-sqlite3';
 import { Sighting } from '../../../domain/entities/sighting.entity';
 
 describe('SqliteSightingRepository', () => {

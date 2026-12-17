@@ -1,4 +1,4 @@
-import Database = require('better-sqlite3');
+import Database from 'better-sqlite3';
 import { createServer } from 'http';
 import { GetPresenceUseCase } from './domain/usecases/get-presence.usecase';
 import { RecordSightingsUseCase } from './domain/usecases/record-sightings.usecase';
