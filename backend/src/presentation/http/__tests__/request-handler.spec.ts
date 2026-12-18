@@ -1,5 +1,5 @@
 import { RequestHandler, HttpRequest } from '../request-handler';
-import { RecordSightingsUseCase } from '../../../domain/usecases/record-sightings.usecase';
+import { RecordSightingsUseCase, SightingValidationError } from '../../../domain/usecases/record-sightings.usecase';
 import { GetPresenceUseCase } from '../../../domain/usecases/get-presence.usecase';
 
 describe('RequestHandler', () => {
@@ -48,11 +48,18 @@ describe('RequestHandler', () => {
     expect(record.execute).toHaveBeenCalledWith('esp-1', body.sightings);
   });
 
-  it('validates the sightings payload and maps use case errors to 400', async () => {
+  it('validates the sightings payload and maps validation errors to 400', async () => {
     expect((await handler.handle(req({ method: 'POST', path: '/sightings' }))).status).toBe(400);
-    record.execute.mockRejectedValue(new Error('Invalid sensorId'));
+    record.execute.mockRejectedValue(new SightingValidationError('Invalid sensorId'));
     const res = await handler.handle(req({ method: 'POST', path: '/sightings', body: { sightings: [] } }));
     expect(res).toEqual({ status: 400, body: { error: 'Invalid sensorId' } });
+  });
+
+  it('rethrows unexpected use case errors so the HTTP layer answers 500 without leaking details', async () => {
+    record.execute.mockRejectedValue(new Error('SQLITE_BUSY secret'));
+    await expect(handler.handle(req({ method: 'POST', path: '/sightings', body: { sightings: [] } }))).rejects.toThrow(
+      'SQLITE_BUSY secret',
+    );
   });
 
   it('returns presence using default and custom windows', async () => {

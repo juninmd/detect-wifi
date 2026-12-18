@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'crypto';
 import { GetPresenceUseCase } from '../../domain/usecases/get-presence.usecase';
-import { RecordSightingsUseCase } from '../../domain/usecases/record-sightings.usecase';
+import { RecordSightingsUseCase, SightingValidationError } from '../../domain/usecases/record-sightings.usecase';
 
 export interface HttpRequest {
   method: string;
@@ -42,7 +42,8 @@ export class RequestHandler {
       const accepted = await this.recordSightings.execute(sensorId, sightings);
       return { status: 202, body: { accepted } };
     } catch (error) {
-      return { status: 400, body: { error: (error as Error).message } };
+      if (error instanceof SightingValidationError) return { status: 400, body: { error: error.message } };
+      throw error;
     }
   }
 
