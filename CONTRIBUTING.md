@@ -1,70 +1,82 @@
-# Contributing to Presence Detector
+# Contribuindo com o Presence Detector
 
-We welcome contributions to Presence Detector! Please follow these guidelines to ensure a smooth collaboration process.
+Obrigado pelo interesse! O projeto tem quatro componentes: app Android (`app/`), backend do sensor
+(`backend/`), firmware ESP32 (`firmware/`) e esqueleto Flutter (`mobile/`). Convenções detalhadas ficam em
+`AGENTS.md` e `gemini.md`.
 
-## Getting Started
+## Ambiente
 
-1.  **Fork the repository** and clone it locally.
-2.  **Install dependencies** by running the project in Android Studio or using `./gradlew build`.
-3.  Ensure you have **JDK 21** installed as it is required for the build.
+- **App Android:** JDK 21 e Android SDK (plataforma 37; `minSdk 33`, `targetSdk 35`). Crie `local.properties` na raiz
+  com `sdk.dir=/caminho/para/seu/android/sdk` (arquivo ignorado pelo git).
+- **Backend:** Node.js 20 ou superior e npm.
+- **Mobile Flutter:** Flutter estável com Dart `^3.11.0`.
 
-## Development Workflow
+## Fluxo de desenvolvimento
 
-1.  Create a new branch for your feature or bug fix:
-    ```bash
-    git checkout -b feature/my-feature
-    ```
-2.  Make your changes.
-3.  **Run tests** to ensure no regressions:
-    ```bash
-    ./gradlew testDebugUnitTest
-    ```
-    *To run UI tests (requires connected emulator/device):*
-    ```bash
-    ./gradlew connectedDebugAndroidTest
-    ```
-4.  **Format your code** using Spotless (Google Style):
-    ```bash
-    ./gradlew spotlessApply
-    ```
-    *Note: The CI pipeline will fail if code is not formatted correctly.*
+1. Crie uma branch a partir de `main`:
+   ```bash
+   git checkout -b feature/minha-mudanca
+   ```
+2. Faça a mudança e rode os gates do componente afetado.
 
-## Code Quality
+### App Android (na raiz)
 
-We enforce strict code quality standards:
+```bash
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+./gradlew spotlessCheck              # spotlessApply corrige a formatação
+./gradlew jacocoTestReport jacocoTestCoverageVerification   # cobertura mínima de 80%
+./gradlew connectedDebugAndroidTest  # exige emulador/dispositivo conectado
+```
 
-*   **Linting:** Android Lint checks must pass.
-*   **Formatting:** Code must be formatted using `ktfmt` (Google Style).
-*   **Coverage:** Code coverage must remain above 80%.
-*   **Security:** No secrets in code. Gitleaks scan runs on CI.
+### Backend (`cd backend`)
+
+```bash
+npm ci
+npm run lint          # ESLint com --fix
+npm run test:cov      # Jest com cobertura global de 100%
+npm run build         # tsc -> dist/
+```
+
+### Mobile Flutter (`cd mobile`)
+
+```bash
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+flutter analyze --no-fatal-infos
+flutter test --coverage
+```
+
+A cobertura de `lib/domain` é verificada em 100% pelo CI.
+
+## Padrões de qualidade
+
+- **Formatação:** código Kotlin segue `ktfmt` (Google Style) via Spotless; Dart segue `dart format`.
+- **Cobertura:** não reduza os limiares (80% no app Android, 100% no backend e em `mobile/lib/domain`).
+- **Segurança:** nunca commite `.env`, keystores, `google-services.json`, tokens ou chaves. Gitleaks roda no CI e
+  `.gitleaks.toml` tem apenas allowlists justificadas.
+
+## CI/CD
+
+Workflows em `.github/workflows/`:
+
+- **`main.yml` (`CI/CD Pipeline`)**: roda em push/PR para `main`.
+  - **Flutter Mobile CI:** `dart format`, `flutter analyze --no-fatal-infos`, `flutter test --coverage`, cobertura de
+    `lib/domain` em 100%, `flutter build apk --release` e upload do APK como artefato.
+  - **Backend CI:** `npm ci`, `npm run lint`, `npm run test:cov` (100%) e `npm run build`.
+- **`validate.yml`**: reusable `juninmd/base-actions` (`reusable-validate.yml`) para validação de PR/push.
+- **`security.yml`**: Gitleaks no histórico completo (`reusable-security-scan.yml`).
+- **`sast.yml`**: Semgrep em modo relatório (`fail-semgrep: false`), manual e em push para `main`/`master`.
+- **`release-drafter.yml`**: mantém apenas o rascunho de release; não publica release nem faz deploy.
+
+O CI **não** executa Gradle, testes, Spotless, JaCoCo nem build do app Android (`app/`), e não há emulador,
+Trivy, Codecov, Slack ou publicação automática. Rode os comandos do app Android localmente antes de abrir o PR.
+A assinatura de release só acontece em build local quando `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` e
+`KEY_PASSWORD` estão definidas no ambiente (lidas por `app/build.gradle`); nenhum desses valores vai para o CI.
 
 ## Pull Requests
 
-1.  Push your branch to your fork.
-2.  Open a Pull Request against the `main` branch.
-3.  Fill out the PR template with details about your changes.
-4.  Wait for CI checks to pass.
-5.  Address any review comments.
-
-## CI/CD Pipeline
-
-Our CI pipeline (GitHub Actions) runs the following checks:
-
-*   **Lint:** Android Lint and Spotless check.
-*   **Test:** Unit tests, Integration tests (Robolectric), and JaCoCo coverage verification (min 80%).
-*   **Android Test:** Instrumented E2E tests running on an Android Emulator.
-*   **Build:** Assembles Debug and Release APKs.
-*   **Security:** Scans for secrets (Gitleaks) and dependency vulnerabilities (Trivy).
-
-## Environment Variables
-
-The CI pipeline uses the following secrets for signing releases and reporting:
-
-*   `RELEASE_KEYSTORE_BASE64`: Base64 encoded keystore file.
-*   `KEYSTORE_PASSWORD`: Password for the keystore.
-*   `KEY_ALIAS`: Key alias.
-*   `KEY_PASSWORD`: Key password.
-*   `CODECOV_TOKEN`: Token for uploading coverage reports to Codecov.
-*   `SLACK_WEBHOOK`: Webhook URL for Slack notifications on pipeline failure.
-
-Upon merging to `main`, a new release is automatically created and deployed.
+1. Faça push da branch no seu fork.
+2. Abra o PR contra `main` descrevendo o problema, a solução e os comandos de validação executados.
+3. Aguarde os checks e trate os comentários de review.
+4. Nunca faça merge automático nem force-push em branch compartilhada.
