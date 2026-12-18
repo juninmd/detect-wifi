@@ -1,4 +1,4 @@
-import { RecordSightingsUseCase } from '../record-sightings.usecase';
+import { RecordSightingsUseCase, SightingValidationError } from '../record-sightings.usecase';
 import { ISightingRepository } from '../../repositories/sighting.repository';
 
 describe('RecordSightingsUseCase', () => {
@@ -12,9 +12,9 @@ describe('RecordSightingsUseCase', () => {
   });
 
   it('rejects oversized sensorId and batches', async () => {
-    await expect(useCase.execute('x'.repeat(65), [], now)).rejects.toThrow('sensorId too long');
+    await expect(useCase.execute('x'.repeat(65), [], now)).rejects.toThrow(new SightingValidationError('sensorId too long'));
     const big = Array.from({ length: 501 }, () => ({ mac: 'aa:bb:cc:dd:ee:ff', rssi: -60 }));
-    await expect(useCase.execute('esp-1', big, now)).rejects.toThrow('Batch too large');
+    await expect(useCase.execute('esp-1', big, now)).rejects.toThrow(new SightingValidationError('Batch too large (max 500)'));
     expect(repo.saveAll).not.toHaveBeenCalled();
   });
 
@@ -41,7 +41,7 @@ describe('RecordSightingsUseCase', () => {
   });
 
   it('rejects an invalid sensorId', async () => {
-    await expect(useCase.execute('  ', [])).rejects.toThrow('Invalid sensorId');
-    await expect(useCase.execute(undefined as never, [])).rejects.toThrow('Invalid sensorId');
+    await expect(useCase.execute('  ', [])).rejects.toThrow(new SightingValidationError('Invalid sensorId'));
+    await expect(useCase.execute(undefined as never, [])).rejects.toThrow(new SightingValidationError('Invalid sensorId'));
   });
 });

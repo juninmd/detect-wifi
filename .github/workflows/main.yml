@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   mobile-ci:
     name: Flutter Mobile CI
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: ./mobile
@@ -22,6 +30,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          cache: true
+          pub-cache: true
       - name: Install dependencies
         run: flutter pub get
       - name: Format
@@ -35,18 +45,21 @@ jobs:
         run: flutter test --coverage
       - name: Check coverage threshold (Domain & Use Cases)
         run: |
-          sudo apt-get install -y lcov
+          if ! command -v lcov >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq lcov
+          fi
           if [ -f coverage/lcov.info ]; then
             lcov --extract coverage/lcov.info 'lib/domain/*' -o coverage/domain_lcov.info
-            COVERAGE=$(lcov --summary coverage/domain_lcov.info | grep "lines" | awk '{print $2}' | cut -d '%' -f 1)
+            COVERAGE=$(lcov --summary coverage/domain_lcov.info | awk '/lines/ {print $2}' | cut -d '%' -f 1)
             echo "Domain Coverage: $COVERAGE%"
-            if (( $(echo "$COVERAGE < 100" | bc -l) )); then
+            if awk -v c="$COVERAGE" 'BEGIN { exit !(c + 0 < 100) }'; then
               echo "Error: Domain test coverage ($COVERAGE%) is less than 100%!"
-              /bin/false
+              exit 1
             fi
           else
             echo "Error: coverage/lcov.info not found."
-            /bin/false
+            exit 1
           fi
       - name: Build APK
         run: flutter build apk --release
@@ -59,6 +72,7 @@ jobs:
   backend-ci:
     name: NestJS Backend CI
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ./backend
@@ -72,7 +86,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Lint
-        run: npm run lint --if-present
+        run: npm run lint:check
       - name: Run tests with coverage
         run: npm run test:cov
       - name: Build
