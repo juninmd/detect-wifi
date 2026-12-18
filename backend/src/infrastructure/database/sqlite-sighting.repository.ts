@@ -27,7 +27,8 @@ const SCHEMA = `
     seen_at INTEGER NOT NULL,
     sensor_id TEXT NOT NULL
   );
-  CREATE INDEX IF NOT EXISTS idx_sightings_seen_at ON sightings (seen_at);
+  DROP INDEX IF EXISTS idx_sightings_seen_at;
+  CREATE INDEX IF NOT EXISTS idx_sightings_seen_cover ON sightings (seen_at, mac, rssi, sensor_id);
 `;
 
 /** Persists sightings in SQLite and prunes rows older than the retention period on every write. */

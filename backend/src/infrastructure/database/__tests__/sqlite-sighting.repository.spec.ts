@@ -20,6 +20,9 @@ describe('SqliteSightingRepository', () => {
   it('creates the schema and prepares statements once', () => {
     build();
     expect(db.exec).toHaveBeenCalledWith(expect.stringContaining('CREATE TABLE IF NOT EXISTS sightings'));
+    expect(db.exec).toHaveBeenCalledWith(
+      expect.stringContaining('CREATE INDEX IF NOT EXISTS idx_sightings_seen_cover ON sightings (seen_at, mac, rssi, sensor_id)'),
+    );
     expect(db.prepare).toHaveBeenCalledTimes(3);
   });
 
