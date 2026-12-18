@@ -84,8 +84,12 @@ sdk.dir=/caminho/para/seu/android/sdk
 
 Atalhos: `./run_all.sh` (testes + relatório + verificação de cobertura) e `./run_coverage.sh` (testes + relatório).
 
-Permissões pedidas no primeiro uso: localização ("permitir o tempo todo", para varredura em segundo plano),
-notificações, câmera e, opcionalmente, sobreposição. Telegram: Configurações > Integrações > Telegram (bot token e chat id).
+Permissões pedidas no app: Wi-Fi/dispositivos próximos, localização, Bluetooth, notificações, câmera, microfone
+(evidência de áudio) e estado do telefone. Para varredura em segundo plano no Android 11+, libere a localização
+"o tempo todo" manualmente nas configurações do sistema (o app só pede `ACCESS_BACKGROUND_LOCATION` no Android 10).
+Recursos opcionais pedem ajustes próprios: administrador do dispositivo (selfie de intruso), serviço de
+acessibilidade (bloqueio de apps) e acesso ao uso (monitoramento de apps). Telegram: Configurações > Integrações >
+Telegram (bot token e chat id).
 
 ### Backend do sensor
 
@@ -124,9 +128,12 @@ Edite as constantes no topo de `firmware/esp32-sniffer/esp32-sniffer.ino` (`WIFI
 cd mobile
 flutter pub get
 dart format --output=none --set-exit-if-changed .
-flutter analyze
+flutter analyze --no-fatal-infos   # mesmo comando do CI; infos de deprecação não reprovam
 flutter test --coverage
 ```
+
+Estado atual: `mobile/` é um esqueleto Flutter com a camada `lib/domain` (entidades, repositórios e casos de uso)
+mais o `main.dart` padrão; o app principal continua em `app/` (Android nativo).
 
 ## Gates de CI
 
@@ -137,6 +144,7 @@ Workflows em `.github/workflows/`:
 | `main.yml` (CI/CD Pipeline) | push/PR em `main` | **Flutter Mobile CI:** `dart format`, `flutter analyze`, `flutter test --coverage`, cobertura de `lib/domain` em 100%, `flutter build apk --release` e upload do APK. **Backend CI** (job "NestJS Backend CI", mas `backend/` é Node/TypeScript puro): `npm ci`, lint, `npm run test:cov` (limiar 100%) e `npm run build`. |
 | `validate.yml` (Validate) | PR e push em `main`/`master` | Reusable `juninmd/base-actions` `reusable-validate.yml`: validação do PR (instalação, lint, auditoria de dependências, varredura de segredos). |
 | `security.yml` (Security Scan) | push em `main`/`master` | Reusable `reusable-security-scan.yml`: Gitleaks no histórico completo (`.gitleaks.toml` tem allowlist). |
+| `sast.yml` (SAST) | `workflow_dispatch` e push em `main`/`master` | Reusable `reusable-sast.yml` (Semgrep); `fail-semgrep: false` (só relatório por enquanto). |
 | `release-drafter.yml` | push em `main`/`master`, PR | Mantém o rascunho de release (`release-drafter.yml`). |
 
 Atenção: a CI **não** executa o build, os testes nem o Spotless/JaCoCo do app Android (`./gradlew ...`); rode-os localmente
