@@ -145,6 +145,7 @@ Workflows em `.github/workflows/`:
 | `validate.yml` (Validate) | PR e push em `main`/`master` | Reusable `juninmd/base-actions` `reusable-validate.yml`: validação do PR (instalação, lint, auditoria de dependências, varredura de segredos). |
 | `security.yml` (Security Scan) | push em `main`/`master` | Reusable `reusable-security-scan.yml`: Gitleaks no histórico completo (`.gitleaks.toml` tem allowlist). |
 | `sast.yml` (SAST) | `workflow_dispatch` e push em `main`/`master` | Reusable `reusable-sast.yml` (Semgrep); `fail-semgrep: false` (só relatório por enquanto). |
+| `comments-scan.yml` (Comments Scan) | eventos de issues, PRs, reviews e comentários; `workflow_dispatch` | Reusable `reusable-comments-scan.yml`: Gitleaks + TruffleHog em issues, PRs, reviews e comentários (sem cron próprio). |
 | `release-drafter.yml` | push em `main`/`master`, PR | Mantém o rascunho de release (`release-drafter.yml`). |
 
 Atenção: a CI **não** executa o build, os testes nem o Spotless/JaCoCo do app Android (`./gradlew ...`); rode-os localmente
