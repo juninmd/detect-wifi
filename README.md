@@ -15,7 +15,7 @@ conectados ao roteador. Alertas saem por notificação local e Telegram.
 | `backend/` | API do sensor de presença (`/health`, `/sightings`, `/presence`) | Node 20+, TypeScript, SQLite (`better-sqlite3`), Jest |
 | `firmware/esp32-sniffer/` | Sketch Arduino do ESP32 que envia probe requests ao backend | Arduino IDE, placa "ESP32 Dev Module" |
 | `mobile/` | Esqueleto Flutter (só camada `lib/domain` e `main.dart`) | Dart SDK `^3.11.0` |
-| `docs/` | Documentação do sensor (`PRESENCE_SNIFFER.md`) e prévias das telas (`preview/`) | |
+| `docs/` | Documentação do sensor ([`PRESENCE_SNIFFER.md`](docs/PRESENCE_SNIFFER.md)), prévias das telas (`preview/`) e documentos antigos ([`historico/`](docs/historico/README.md)) | |
 
 ## Recursos
 

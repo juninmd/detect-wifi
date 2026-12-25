@@ -16,7 +16,7 @@ We take the security of our software seriously. If you believe you have found a 
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, please report them via email to `security@example.com`. You should receive a response within 48 hours. If possible, encrypt your message with our PGP key (if available).
+Instead, [open a private report](https://github.com/juninmd/detect-wifi/security/advisories/new) (**Security > Report a vulnerability** on GitHub). Only the maintainers can read it.
 
 ## Security Best Practices for Contributors
 
