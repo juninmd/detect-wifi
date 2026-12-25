@@ -91,6 +91,10 @@ Recursos opcionais pedem ajustes próprios: administrador do dispositivo (selfie
 acessibilidade (bloqueio de apps) e acesso ao uso (monitoramento de apps). Telegram: Configurações > Integrações >
 Telegram (bot token e chat id).
 
+O app fica fora do backup do Android, porque guarda o token do bot, os endereços das câmeras e o PIN. Ao trocar de celular
+ou reinstalar, configure de novo: apelidos dos dispositivos, alertas, câmeras e histórico não voltam. Atualizar o app não
+apaga nada.
+
 ### Backend do sensor
 
 ```bash
