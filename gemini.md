@@ -21,7 +21,7 @@ Use Singleton "Manager" classes to coordinate logic between Services and UI.
 ## 2. Coding Standards
 
 ### Kotlin
-*   **Language Version:** Use Kotlin 1.9+.
+*   **Language Version:** The one set in `build.gradle`.
 *   **Coroutines:** Use `Coroutines` for all asynchronous operations (DB, Network, fast-processing). Avoid `AsyncTask` or raw `Threads`.
     *   Scope: Use `lifecycleScope` in Activities/Fragments and `ServiceLifecycleScope` (or `CoroutineScope` with proper cancellation) in Services.
     *   Dispatchers: Use `Dispatchers.IO` for network/disk, `Dispatchers.Main` for UI updates.
@@ -39,7 +39,7 @@ Use Singleton "Manager" classes to coordinate logic between Services and UI.
 *   **Notifications:** Android 13+ (API 33+) requires `POST_NOTIFICATIONS`.
 
 ### API Levels
-*   **Min SDK:** 24 (Android 7.0) - *Check build.gradle for current value*.
+*   **Min SDK:** 33 (Android 13).
 *   **Target SDK:** 35 (Android 15).
 *   **Backward Compatibility:** Use `ContextCompat`, `ServiceCompat`, and version checks (`Build.VERSION.SDK_INT`) to support older devices while using new features.
 
