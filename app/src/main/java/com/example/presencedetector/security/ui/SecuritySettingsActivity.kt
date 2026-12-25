@@ -131,7 +131,7 @@ class SecuritySettingsActivity : AppCompatActivity() {
           AlertDialog.Builder(this)
             .setTitle("Permissão Necessária")
             .setMessage(
-              "O app precisa de permissão para enviar notificações de alerta quando uma pessoa for detectada."
+              "O app precisa de permissão para enviar notificações de alerta quando uma pessoa for detectada.",
             )
             .setPositiveButton("Permitir") { _, _ ->
               notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)

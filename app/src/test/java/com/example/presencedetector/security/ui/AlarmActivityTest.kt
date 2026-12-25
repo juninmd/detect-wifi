@@ -28,7 +28,7 @@ class AlarmActivityTest {
   }
 
   @org.junit.Ignore(
-    "Temporarily disabled due to Robolectric/Environment NPE in buildActivity. Needs layout inflation fix."
+    "Temporarily disabled due to Robolectric/Environment NPE in buildActivity. Needs layout inflation fix.",
   )
   @Test
   fun `activity displays reason from intent`() {
@@ -49,7 +49,7 @@ class AlarmActivityTest {
   }
 
   @org.junit.Ignore(
-    "Temporarily disabled due to Robolectric/Environment NPE in buildActivity. Needs layout inflation fix."
+    "Temporarily disabled due to Robolectric/Environment NPE in buildActivity. Needs layout inflation fix.",
   )
   @Test
   fun `stop button logic execution`() {

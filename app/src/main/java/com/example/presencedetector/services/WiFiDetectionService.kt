@@ -43,13 +43,12 @@ open class WiFiDetectionService(private val context: Context) {
     isScanning.set(true)
 
     // Launch scanning loop on background thread
-    scanJob =
-      scope.launch {
-        while (isActive) {
-          performScan()
-          delay(SCAN_INTERVAL)
-        }
+    scanJob = scope.launch {
+      while (isActive) {
+        performScan()
+        delay(SCAN_INTERVAL)
       }
+    }
   }
 
   open fun stopScanning() {

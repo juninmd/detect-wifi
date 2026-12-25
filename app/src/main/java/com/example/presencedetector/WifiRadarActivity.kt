@@ -60,13 +60,12 @@ class WifiRadarActivity : AppCompatActivity() {
     detectionManager = PresenceDetectionManager(this, false)
     detectionManager.setPresenceListener { _, _, devices, _ ->
       runOnUiThread {
-        val processedDevices =
-          devices.map { device ->
-            device.apply {
-              manualCategory = preferences.getManualCategory(bssid)
-              nickname = preferences.getNickname(bssid)
-            }
+        val processedDevices = devices.map { device ->
+          device.apply {
+            manualCategory = preferences.getManualCategory(bssid)
+            nickname = preferences.getNickname(bssid)
           }
+        }
         adapter.updateDevices(processedDevices, currentSortOrder)
         binding.radarView.updateDevices(processedDevices)
       }
@@ -112,7 +111,8 @@ class WifiRadarActivity : AppCompatActivity() {
   }
 
   private fun forceRefreshDevices() {
-    android.widget.Toast.makeText(this, "Atualizando radar...", android.widget.Toast.LENGTH_SHORT).show()
+    android.widget.Toast.makeText(this, "Atualizando radar...", android.widget.Toast.LENGTH_SHORT)
+      .show()
     // Force WiFi scan to update device list
     detectionManager.startDetection()
   }
@@ -193,10 +193,10 @@ class WifiRadarActivity : AppCompatActivity() {
     fun updateDevices(newDevices: List<WiFiDevice>, sortOrder: SortOrder = SortOrder.DISTANCE) {
       devices =
         when (sortOrder) {
-          SortOrder.DISTANCE -> newDevices.sortedWith(
-            compareBy<WiFiDevice> { it.nickname == null }
-              .thenByDescending { it.level }
-          ) // Labeled devices first, then strongest signal
+          SortOrder.DISTANCE ->
+            newDevices.sortedWith(
+              compareBy<WiFiDevice> { it.nickname == null }.thenByDescending { it.level },
+            ) // Labeled devices first, then strongest signal
           SortOrder.NAME -> newDevices.sortedBy { preferences.getNickname(it.bssid) ?: it.ssid }
           SortOrder.CATEGORY ->
             newDevices.sortedBy { device ->

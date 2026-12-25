@@ -7,11 +7,10 @@ import android.graphics.Bitmap
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.presencedetector.R
+import com.example.presencedetector.receivers.NotificationActionReceiver
 import com.example.presencedetector.security.model.CameraChannel
 import com.example.presencedetector.security.ui.CameraStreamActivity
 import com.example.presencedetector.utils.NotificationUtil
-import com.example.presencedetector.receivers.NotificationActionReceiver
-
 
 /**
  * Gerencia notificações de alertas de segurança.
@@ -62,7 +61,7 @@ class SecurityNotificationManager(private val context: Context) {
         .setContentText(channel.name)
         .setStyle(
           NotificationCompat.BigTextStyle()
-            .bigText("Pessoa detectada na ${channel.name}. Toque para ver ao vivo.")
+            .bigText("Pessoa detectada na ${channel.name}. Toque para ver ao vivo."),
         )
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -77,15 +76,17 @@ class SecurityNotificationManager(private val context: Context) {
         NotificationCompat.BigPictureStyle()
           .bigPicture(snapshot)
           .bigLargeIcon(null as Bitmap?) // Remove ícone grande quando expandido
-          .setSummaryText("Pessoa detectada na ${channel.name}")
+          .setSummaryText("Pessoa detectada na ${channel.name}"),
       )
     }
-
 
     val safeIntent =
       Intent(context, NotificationActionReceiver::class.java).apply {
         action = NotificationActionReceiver.ACTION_MARK_SAFE
-        putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_ID, NOTIFICATION_ID_BASE + channel.id)
+        putExtra(
+          NotificationActionReceiver.EXTRA_NOTIFICATION_ID,
+          NOTIFICATION_ID_BASE + channel.id,
+        )
       }
     val pendingSafeIntent =
       PendingIntent.getBroadcast(
@@ -99,7 +100,10 @@ class SecurityNotificationManager(private val context: Context) {
     val stopIntent =
       Intent(context, NotificationActionReceiver::class.java).apply {
         action = NotificationActionReceiver.ACTION_STOP_ALARM
-        putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_ID, NOTIFICATION_ID_BASE + channel.id)
+        putExtra(
+          NotificationActionReceiver.EXTRA_NOTIFICATION_ID,
+          NOTIFICATION_ID_BASE + channel.id,
+        )
       }
     val pendingStopIntent =
       PendingIntent.getBroadcast(

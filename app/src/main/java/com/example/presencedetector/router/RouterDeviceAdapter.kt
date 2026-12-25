@@ -34,19 +34,20 @@ class RouterDeviceAdapter(private val onToggleTrust: (RouterClientDevice) -> Uni
     b.tvName.text = device.displayName
     b.tvDetails.text = "${device.ip ?: "—"} • ${device.connection.label}\n${device.mac}"
     b.ivConnection.setImageResource(
-      if (device.connection == Connection.WIRED) R.drawable.ic_router else R.drawable.ic_wifi_signal
+      if (device.connection == Connection.WIRED) R.drawable.ic_router
+      else R.drawable.ic_wifi_signal,
     )
     b.tvBadge.setText(
-      if (isTrusted) R.string.router_badge_trusted else R.string.router_badge_unknown
+      if (isTrusted) R.string.router_badge_trusted else R.string.router_badge_unknown,
     )
     b.tvBadge.setBackgroundResource(
-      if (isTrusted) R.drawable.bg_badge_trusted else R.drawable.bg_badge_unknown
+      if (isTrusted) R.drawable.bg_badge_trusted else R.drawable.bg_badge_unknown,
     )
     b.tvBadge.setTextColor(
       ContextCompat.getColor(
         context,
         if (isTrusted) R.color.success_color else R.color.warning_color,
-      )
+      ),
     )
     b.btnTrust.setText(if (isTrusted) R.string.router_untrust else R.string.router_trust)
     b.btnTrust.setOnClickListener { onToggleTrust(device) }

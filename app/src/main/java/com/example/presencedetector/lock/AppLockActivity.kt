@@ -138,7 +138,7 @@ class AppLockActivity : AppCompatActivity() {
     repeat(size) { index ->
       val dot = ImageView(this)
       dot.setImageResource(
-        if (index < entered.length) R.drawable.pin_dot_filled else R.drawable.pin_dot_empty
+        if (index < entered.length) R.drawable.pin_dot_filled else R.drawable.pin_dot_empty,
       )
       dot.layoutParams =
         LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).also {
@@ -152,7 +152,7 @@ class AppLockActivity : AppCompatActivity() {
     startActivity(
       Intent(Intent.ACTION_MAIN)
         .addCategory(Intent.CATEGORY_HOME)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     )
     finish()
   }

@@ -35,6 +35,8 @@ object PresenceParser {
   private fun JsonElement?.stringOrNull(): String? =
     if (this == null || isJsonNull) null else asString
 
-  private fun parseInstant(raw: String): Long? =
-    runCatching { Instant.parse(raw).toEpochMilli() }.getOrNull()
+  private fun parseInstant(raw: String): Long? = runCatching {
+    Instant.parse(raw).toEpochMilli()
+  }
+    .getOrNull()
 }

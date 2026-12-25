@@ -183,7 +183,8 @@ object NotificationUtil {
   ) {
     createNotificationChannels(context)
 
-    val channelId = if (channelType != INFO_CHANNEL_ID || isImportantEvent) channelType else SILENT_CHANNEL_ID
+    val channelId =
+      if (channelType != INFO_CHANNEL_ID || isImportantEvent) channelType else SILENT_CHANNEL_ID
 
     val intent =
       Intent(context, WifiRadarActivity::class.java).apply {
@@ -335,7 +336,7 @@ object NotificationUtil {
         .setSmallIcon(R.drawable.ic_notification_alert)
         .setLargeIcon(bitmap)
         .setStyle(
-          NotificationCompat.BigPictureStyle().bigPicture(bitmap).bigLargeIcon(null as Bitmap?)
+          NotificationCompat.BigPictureStyle().bigPicture(bitmap).bigLargeIcon(null as Bitmap?),
         )
         .setCategory(NotificationCompat.CATEGORY_ALARM)
         .setContentIntent(pendingIntent)

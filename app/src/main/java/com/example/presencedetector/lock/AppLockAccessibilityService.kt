@@ -32,7 +32,7 @@ class AppLockAccessibilityService : AccessibilityService() {
       startActivity(
         Intent(this, AppLockActivity::class.java)
           .putExtra(AppLockActivity.EXTRA_PACKAGE, pkg)
-          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
       )
     }
   }

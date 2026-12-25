@@ -19,8 +19,8 @@ class PresenceScanner(
   }
 
   /**
-   * Blocking. Throws [PresenceException] when the backend cannot be read. Only a [background]
-   * scan alerts and moves the baseline; manual scans just read.
+   * Blocking. Throws [PresenceException] when the backend cannot be read. Only a [background] scan
+   * alerts and moves the baseline; manual scans just read.
    */
   fun scan(background: Boolean): PresenceSnapshot {
     val snapshot = clientFactory(prefs).fetch(PresencePreferences.WINDOW_SECONDS)

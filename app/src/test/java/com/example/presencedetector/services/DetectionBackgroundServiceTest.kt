@@ -50,7 +50,7 @@ class DetectionBackgroundServiceTest {
     assert(notification != null)
     assert(
       notification.channelId ==
-        com.example.presencedetector.utils.NotificationUtil.HOME_SECURITY_CHANNEL_ID
+        com.example.presencedetector.utils.NotificationUtil.HOME_SECURITY_CHANNEL_ID,
     )
   }
 }

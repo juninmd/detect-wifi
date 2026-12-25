@@ -120,10 +120,9 @@ data class DetectionSettings(
 
   /** Cria uma cópia com os canais atualizados usando as configurações globais de conexão. */
   fun withUpdatedChannelConnections(): DetectionSettings {
-    val updatedChannels =
-      channels.map { channel ->
-        channel.copy(host = dvrHost, port = dvrPort, username = username, password = password)
-      }
+    val updatedChannels = channels.map { channel ->
+      channel.copy(host = dvrHost, port = dvrPort, username = username, password = password)
+    }
     return copy(channels = updatedChannels)
   }
 

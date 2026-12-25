@@ -155,7 +155,7 @@ class MainActivity : AppCompatActivity() {
           ) {}
 
           override fun onSurfaceTextureDestroyed(
-            surface: android.graphics.SurfaceTexture
+            surface: android.graphics.SurfaceTexture,
           ): Boolean = true
 
           override fun onSurfaceTextureUpdated(surface: android.graphics.SurfaceTexture) {}
@@ -282,7 +282,7 @@ class MainActivity : AppCompatActivity() {
     // Security Monitoring (RTSP Cameras)
     binding.btnSecuritySettings.setOnClickListener {
       startActivity(
-        Intent(this, com.example.presencedetector.security.ui.CameraDashboardActivity::class.java)
+        Intent(this, com.example.presencedetector.security.ui.CameraDashboardActivity::class.java),
       )
     }
 
@@ -386,7 +386,7 @@ class MainActivity : AppCompatActivity() {
       binding.tvGlobalDesc.setTextColor(ContextCompat.getColor(this, R.color.white))
     } else {
       binding.statusCard.setCardBackgroundColor(
-        ContextCompat.getColor(this, R.color.card_background_elevated)
+        ContextCompat.getColor(this, R.color.card_background_elevated),
       )
       binding.ivGlobalStatus.setImageResource(android.R.drawable.ic_lock_idle_lock)
       binding.ivGlobalStatus.setColorFilter(ContextCompat.getColor(this, R.color.light_text))
@@ -446,14 +446,14 @@ class MainActivity : AppCompatActivity() {
     if (!trustedSsid.isNullOrEmpty() && currentSsid == trustedSsid) {
       binding.ivSafeZoneBadge.visibility = View.VISIBLE
       binding.ivSafeZoneBadge.setCardBackgroundColor(
-        ContextCompat.getColor(this, R.color.success_color)
+        ContextCompat.getColor(this, R.color.success_color),
       )
       binding.ivSafeZoneBadge.setOnClickListener(null) // Reset
     } else if (!currentSsid.isNullOrEmpty() && currentSsid != "<unknown ssid>") {
       // Suggest trusting this network
       binding.ivSafeZoneBadge.visibility = View.VISIBLE
       binding.ivSafeZoneBadge.setCardBackgroundColor(
-        ContextCompat.getColor(this, R.color.warning_color)
+        ContextCompat.getColor(this, R.color.warning_color),
       )
 
       binding.ivSafeZoneBadge.setOnClickListener {

@@ -45,7 +45,7 @@ object TpLinkParser {
     val root = JsonParser.parseString(json).asJsonObject
     if (root.get("success")?.asBoolean == false) {
       throw RouterException(
-        "Roteador respondeu com erro: ${root.get("errorcode") ?: "desconhecido"}"
+        "Roteador respondeu com erro: ${root.get("errorcode") ?: "desconhecido"}",
       )
     }
     return root.getAsJsonObject("data") ?: throw RouterException("Resposta sem dados")
@@ -89,7 +89,8 @@ object TpLinkParser {
   internal fun decodeName(raw: String): String {
     val decoded = runCatching {
       String(Base64.getDecoder().decode(raw), Charsets.UTF_8)
-    }.getOrNull()
+    }
+      .getOrNull()
     val readable = decoded != null && decoded.none { it.isISOControl() || it == '�' }
     return if (readable && raw.length % 4 == 0 && decoded!!.isNotBlank()) decoded else raw
   }

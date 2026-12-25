@@ -103,9 +103,8 @@ object DeviceClassifier {
         .filter { it.isNotEmpty() }
         .toSet()
 
-    fun containsAny(patterns: Collection<String>): Boolean =
-      patterns.any {
-        if (SHORT_WORD.matches(it) || it in WORD_ONLY) it in words else lower.contains(it)
-      }
+    fun containsAny(patterns: Collection<String>): Boolean = patterns.any {
+      if (SHORT_WORD.matches(it) || it in WORD_ONLY) it in words else lower.contains(it)
+    }
   }
 }

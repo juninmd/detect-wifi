@@ -56,7 +56,7 @@ class HistoryActivity : AppCompatActivity() {
         }
 
         override fun afterTextChanged(s: Editable?) {}
-      }
+      },
     )
   }
 
@@ -114,7 +114,7 @@ class HistoryActivity : AppCompatActivity() {
                   logLine,
                   isArrival,
                   isDeparture,
-                )
+                ),
               )
             }
           }

@@ -13,6 +13,6 @@ class BackendPresenceClient(
 
   override fun fetch(windowSeconds: Int): PresenceSnapshot =
     PresenceParser.parse(
-      http.get("$base/presence?window=$windowSeconds", mapOf("x-api-key" to apiKey))
+      http.get("$base/presence?window=$windowSeconds", mapOf("x-api-key" to apiKey)),
     )
 }

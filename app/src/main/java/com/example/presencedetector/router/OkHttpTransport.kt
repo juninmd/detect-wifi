@@ -22,7 +22,7 @@ class OkHttpTransport(timeoutSec: Long = 8) : HttpTransport {
           }
 
           override fun loadForRequest(url: HttpUrl) = cookies[url.host].orEmpty()
-        }
+        },
       )
       .build()
 

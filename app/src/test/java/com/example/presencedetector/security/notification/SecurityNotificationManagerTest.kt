@@ -9,12 +9,9 @@ import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mockito
-import org.mockito.Mockito.mock
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowNotificationManager
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
@@ -48,7 +45,7 @@ class SecurityNotificationManagerTest {
 
     val notificationManager =
       Shadows.shadowOf(
-        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager,
       )
     val notifications = notificationManager.allNotifications
 
@@ -68,13 +65,14 @@ class SecurityNotificationManagerTest {
   @Test
   fun `test show detection notification with snapshot`() {
     val cameraChannel = CameraChannel(id = 1, name = "Front Door", host = "192.168.1.100")
-    val bitmap = android.graphics.Bitmap.createBitmap(100, 100, android.graphics.Bitmap.Config.ARGB_8888)
+    val bitmap =
+      android.graphics.Bitmap.createBitmap(100, 100, android.graphics.Bitmap.Config.ARGB_8888)
 
     securityNotificationManager.showDetectionNotification(cameraChannel, bitmap)
 
     val notificationManager =
       Shadows.shadowOf(
-        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager,
       )
     val notifications = notificationManager.allNotifications
 
@@ -96,7 +94,7 @@ class SecurityNotificationManagerTest {
 
     val notificationManager =
       Shadows.shadowOf(
-        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager,
       )
     assertEquals(0, notificationManager.allNotifications.size)
   }
@@ -111,7 +109,7 @@ class SecurityNotificationManagerTest {
 
     val notificationManager =
       Shadows.shadowOf(
-        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager,
       )
     assertEquals(2, notificationManager.allNotifications.size)
 
