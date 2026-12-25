@@ -23,7 +23,7 @@ App Android de detecção de presença e anti-furto (`app/`), com backend de sen
 
 ## Não fazer
 - Não commitar segredos: `.env`, keystores, `google-services.json`, token do Telegram, `API_KEY`. Só nomes de variáveis em docs.
-- Não commitar `backend/node_modules/`, `coverage/` ou logs de build (`.gitignore` já cobre; há arquivos antigos rastreados).
+- Não commitar `backend/node_modules/`, `coverage/` ou logs de build (`.gitignore` já cobre).
 - Não baixar o limiar de cobertura nem desligar regra de lint para passar o gate.
 - Não editar `package-lock.json` nem `pubspec.lock` à mão.
 - Código, identificadores e commits em inglês; documentação em pt-BR.

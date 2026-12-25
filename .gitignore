@@ -31,20 +31,15 @@ GoogleService-Info.plist
 node_modules/
 coverage/
 mobile/macos/
-mobile/ios/
-mobile/android/
 mobile/web/
 mobile/windows/
 mobile/linux/
-node_modules/
-coverage/
 backend/node_modules/
 backend/coverage/
 backend/dist/
 mobile/coverage/
 mobile/.dart_tool/
 mobile/build/
-node_modules/
 
 # Artefatos locais e segredos: nunca versionar (smoke test de seguranca)
 install_log.txt
