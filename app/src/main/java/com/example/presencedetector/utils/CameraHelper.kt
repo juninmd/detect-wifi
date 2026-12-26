@@ -58,24 +58,24 @@ class CameraHelper(private val context: Context) {
   companion object {
     fun saveAndSendImage(context: Context, bytes: ByteArray) {
       Thread {
-          try {
-            val filename =
-              "EVENT_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".jpg"
-            val file =
-              File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES), filename)
-            FileOutputStream(file).use { it.write(bytes) }
+        try {
+          val filename =
+            "EVENT_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".jpg"
+          val file =
+            File(context.getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES), filename)
+          FileOutputStream(file).use { it.write(bytes) }
 
-            LogRepository.logSystemEvent(context, "📸 Photo Captured: $filename")
+          LogRepository.logSystemEvent(context, "📸 Photo Captured: $filename")
 
-            TelegramService(context).sendPhoto(file, "📸 Security Event Captured")
+          TelegramService(context).sendPhoto(file, "📸 Security Event Captured")
 
-            // Show Notification
-            val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-            NotificationUtil.sendIntruderAlert(context, bitmap)
-          } catch (e: Exception) {
-            e.printStackTrace()
-          }
+          // Show Notification
+          val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+          NotificationUtil.sendIntruderAlert(context, bitmap)
+        } catch (e: Exception) {
+          e.printStackTrace()
         }
+      }
         .start()
     }
 

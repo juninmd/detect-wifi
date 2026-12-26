@@ -82,7 +82,7 @@ private class FakeRouter(private val password: String, private val username: Str
     return reply(
       """{"success":true,"data":{"wireless_2g_ssid":"Casa","wireless_2g_enable":"on",
       "access_devices_wireless_host":[{"macaddr":"AA:BB:CC:DD:EE:02","ipaddr":"192.168.0.11",
-      "hostname":"Celular","wire_type":"5G"}]}}"""
+      "hostname":"Celular","wire_type":"5G"}]}}""",
     )
   }
 }

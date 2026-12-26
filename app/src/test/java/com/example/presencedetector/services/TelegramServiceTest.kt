@@ -17,6 +17,7 @@ import org.mockito.Mock
 import org.mockito.Mockito.*
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.kotlin.any
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.whenever
 
 @ExperimentalCoroutinesApi
@@ -122,9 +123,9 @@ class TelegramServiceTest {
 
     telegramService.sendLocation(-23.55052, -46.633308)
 
-    val captor = org.mockito.ArgumentCaptor.forClass(Request::class.java)
+    val captor = argumentCaptor<Request>()
     verify(mockClient).newCall(captor.capture())
-    assertTrue(captor.value.url.toString().endsWith("/botTOKEN/sendLocation"))
+    assertTrue(captor.firstValue.url.toString().endsWith("/botTOKEN/sendLocation"))
   }
 
   @Test

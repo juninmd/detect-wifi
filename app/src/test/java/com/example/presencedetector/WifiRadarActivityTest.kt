@@ -131,25 +131,30 @@ class WifiRadarActivityTest {
     val recyclerView = activity.findViewById<RecyclerView>(R.id.wifiRecyclerView)
     val adapter = recyclerView.adapter as WifiRadarActivity.WifiAdapter
 
-    val labeledDevice = WiFiDevice(
-      ssid = "Weak Labeled",
-      bssid = "00:11:22:33:44:55",
-      level = -80,
-      frequency = 2400,
-      source = DeviceSource.WIFI
-    )
-    val strongUnlabeledDevice = WiFiDevice(
-      ssid = "Strong Unlabeled",
-      bssid = "AA:BB:CC:DD:EE:FF",
-      level = -40,
-      frequency = 2400,
-      source = DeviceSource.WIFI
-    )
+    val labeledDevice =
+      WiFiDevice(
+        ssid = "Weak Labeled",
+        bssid = "00:11:22:33:44:55",
+        level = -80,
+        frequency = 2400,
+        source = DeviceSource.WIFI,
+      )
+    val strongUnlabeledDevice =
+      WiFiDevice(
+        ssid = "Strong Unlabeled",
+        bssid = "AA:BB:CC:DD:EE:FF",
+        level = -40,
+        frequency = 2400,
+        source = DeviceSource.WIFI,
+      )
 
     preferences.saveNickname("00:11:22:33:44:55", "My Device")
 
     activity.runOnUiThread {
-      adapter.updateDevices(listOf(labeledDevice, strongUnlabeledDevice), WifiRadarActivity.SortOrder.DISTANCE)
+      adapter.updateDevices(
+        listOf(labeledDevice, strongUnlabeledDevice),
+        WifiRadarActivity.SortOrder.DISTANCE,
+      )
     }
     ShadowLooper.idleMainLooper()
 

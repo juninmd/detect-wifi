@@ -82,7 +82,7 @@ class PersonDetectionAnalyzer(
         .setDetectorMode(ObjectDetectorOptions.STREAM_MODE) // Otimizado para vídeo
         .enableMultipleObjects() // Detectar várias pessoas
         .enableClassification() // Classificar tipo de objeto
-        .build()
+        .build(),
     )
 
   // Estado atual da máquina de estados

@@ -217,9 +217,9 @@ class AntiTheftServiceTest {
       .sendMessage(
         check {
           assertTrue(
-            it.contains("Movimento Detectado") || it.contains("ALARM") || it.contains("Motion")
+            it.contains("Movimento Detectado") || it.contains("ALARM") || it.contains("Motion"),
           )
-        }
+        },
       )
   }
 
@@ -257,7 +257,7 @@ class AntiTheftServiceTest {
           if (it.contains("LOCATION")) {
             assertTrue(it.contains("maps.google.com") && it.contains("10.0,20.0"))
           }
-        }
+        },
       )
   }
 
@@ -270,8 +270,9 @@ class AntiTheftServiceTest {
     val app = ApplicationProvider.getApplicationContext<Application>()
     val shadowApp = Shadows.shadowOf(app)
     val receivers = shadowApp.registeredReceivers
-    val batteryReceiverWrapper =
-      receivers.find { it.intentFilter.hasAction(Intent.ACTION_BATTERY_CHANGED) }
+    val batteryReceiverWrapper = receivers.find {
+      it.intentFilter.hasAction(Intent.ACTION_BATTERY_CHANGED)
+    }
 
     if (batteryReceiverWrapper != null) {
       val batteryIntent =
@@ -287,7 +288,7 @@ class AntiTheftServiceTest {
 
       verify(mockTelegramService)
         .sendMessage(
-          check { assertTrue(it.contains("LOW BATTERY") || it.contains("Security Device")) }
+          check { assertTrue(it.contains("LOW BATTERY") || it.contains("Security Device")) },
         )
     } else {
       fail("Battery receiver not registered")
@@ -305,8 +306,9 @@ class AntiTheftServiceTest {
     val app = ApplicationProvider.getApplicationContext<Application>()
     val shadowApp = Shadows.shadowOf(app)
     val receivers = shadowApp.registeredReceivers
-    val powerReceiverWrapper =
-      receivers.find { it.intentFilter.hasAction(Intent.ACTION_POWER_DISCONNECTED) }
+    val powerReceiverWrapper = receivers.find {
+      it.intentFilter.hasAction(Intent.ACTION_POWER_DISCONNECTED)
+    }
 
     if (powerReceiverWrapper != null) {
       val powerIntent = Intent(Intent.ACTION_POWER_DISCONNECTED)
@@ -377,7 +379,7 @@ class AntiTheftServiceTest {
       .sendMessage(
         check {
           assertTrue("Message should contain SIM CARD REMOVED", it.contains("SIM CARD REMOVED"))
-        }
+        },
       )
   }
 

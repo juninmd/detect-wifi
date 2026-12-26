@@ -145,15 +145,14 @@ Workflows em `.github/workflows/`:
 
 | Workflow | Gatilho | O que checa |
 |----------|---------|-------------|
-| `main.yml` (CI/CD Pipeline) | push/PR em `main` | **Flutter Mobile CI:** `dart format`, `flutter analyze`, `flutter test --coverage`, cobertura de `lib/domain` em 100%, `flutter build apk --release` e upload do APK. **Backend CI** (job "NestJS Backend CI", mas `backend/` é Node/TypeScript puro): `npm ci`, lint, `npm run test:cov` (limiar 100%) e `npm run build`. |
+| `main.yml` (CI/CD Pipeline) | push/PR em `main` | **Android App CI:** `assembleDebug`, `testDebugUnitTest` e `spotlessCheck` do app. **Flutter Mobile CI:** `dart format`, `flutter analyze`, `flutter test --coverage`, cobertura de `lib/domain` em 100%, `flutter build apk --release` e upload do APK. **Backend CI** (job "NestJS Backend CI", mas `backend/` é Node/TypeScript puro): `npm ci`, lint, `npm run test:cov` (limiar 100%) e `npm run build`. |
 | `validate.yml` (Validate) | PR e push em `main`/`master` | Reusable `juninmd/base-actions` `reusable-validate.yml`: validação do PR (instalação, lint, auditoria de dependências, varredura de segredos). |
 | `security.yml` (Security Scan) | push em `main`/`master` | Reusable `reusable-security-scan.yml`: Gitleaks no histórico completo (`.gitleaks.toml` tem allowlist). |
 | `sast.yml` (SAST) | `workflow_dispatch` e push em `main`/`master` | Reusable `reusable-sast.yml` (Semgrep); `fail-semgrep: false` (só relatório por enquanto). |
 | `comments-scan.yml` (Comments Scan) | eventos de issues, PRs, reviews e comentários; `workflow_dispatch` | Reusable `reusable-comments-scan.yml`: Gitleaks + TruffleHog em issues, PRs, reviews e comentários (sem cron próprio). |
 | `release-drafter.yml` | push em `main`/`master`, PR | Mantém o rascunho de release (`release-drafter.yml`). |
 
-Atenção: a CI **não** executa o build, os testes nem o Spotless/JaCoCo do app Android (`./gradlew ...`); rode-os localmente
-antes de abrir PR. Também não há job de assinatura/publicação de APK: as variáveis `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`,
+A CI não mede a cobertura do app Android (JaCoCo) nem roda os testes que pedem emulador. Também não há job de assinatura/publicação de APK: as variáveis `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`,
 `KEY_ALIAS` e `KEY_PASSWORD` só são lidas pelo `app/build.gradle` quando definidas no ambiente.
 
 ## Contribuição

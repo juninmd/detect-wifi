@@ -91,7 +91,7 @@ class RadarActivity : AppCompatActivity() {
               level = level,
               frequency = 2400,
               nickname = savedNickname,
-            )
+            ),
           )
         }
 
@@ -107,7 +107,7 @@ class RadarActivity : AppCompatActivity() {
             level = wifeLevel,
             frequency = 5000,
             nickname = wifeNickname,
-          )
+          ),
         )
 
         currentDevices = newDevices

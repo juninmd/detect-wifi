@@ -17,7 +17,7 @@ App Android de detecção de presença e anti-furto (`app/`), com backend de sen
 
 ## Gates de CI
 - `main.yml`: Flutter (format, analyze, test, cobertura de `lib/domain` = 100%, build APK) e backend (lint, `test:cov`
-  com limiar global 100%, build). Não roda o Gradle do app Android: rode os comandos do app localmente.
+  com limiar global 100%, build) e app Android (`assembleDebug`, `testDebugUnitTest`, `spotlessCheck`; JaCoCo só local).
 - `validate.yml` e `security.yml`: reusables de `juninmd/base-actions` (validação do PR e Gitleaks).
 - `release-drafter.yml`: rascunho de release.
 

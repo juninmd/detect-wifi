@@ -61,6 +61,7 @@ A cobertura de `lib/domain` é verificada em 100% pelo CI.
 Workflows em `.github/workflows/`:
 
 - **`main.yml` (`CI/CD Pipeline`)**: roda em push/PR para `main`.
+  - **Android App CI:** `./gradlew --continue assembleDebug testDebugUnitTest spotlessCheck` com JDK 21.
   - **Flutter Mobile CI:** `dart format`, `flutter analyze --no-fatal-infos`, `flutter test --coverage`, cobertura de
     `lib/domain` em 100%, `flutter build apk --release` e upload do APK como artefato.
   - **Backend CI:** `npm ci`, `npm run lint`, `npm run test:cov` (100%) e `npm run build`.
@@ -69,8 +70,8 @@ Workflows em `.github/workflows/`:
 - **`sast.yml`**: Semgrep em modo relatório (`fail-semgrep: false`), manual e em push para `main`/`master`.
 - **`release-drafter.yml`**: mantém apenas o rascunho de release; não publica release nem faz deploy.
 
-O CI **não** executa Gradle, testes, Spotless, JaCoCo nem build do app Android (`app/`), e não há emulador,
-Trivy, Codecov, Slack ou publicação automática. Rode os comandos do app Android localmente antes de abrir o PR.
+O CI **não** roda o JaCoCo do app Android nem testes instrumentados, e não há emulador, Trivy, Codecov, Slack ou
+publicação automática.
 A assinatura de release só acontece em build local quando `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` e
 `KEY_PASSWORD` estão definidas no ambiente (lidas por `app/build.gradle`); nenhum desses valores vai para o CI.
 

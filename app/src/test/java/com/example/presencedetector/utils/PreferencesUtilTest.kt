@@ -29,7 +29,7 @@ class PreferencesUtilTest {
   @Test
   fun testSecurityAlertEnabled() {
     assertFalse(
-      preferencesUtil.isSecurityAlertEnabled()
+      preferencesUtil.isSecurityAlertEnabled(),
     ) // Default false? Or true? Let's check impl.
     // Logic says SecurityPreferences defaults to false usually unless specified.
 

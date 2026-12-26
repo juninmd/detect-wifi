@@ -50,7 +50,7 @@ class BiometricAuthenticator(private val activity: FragmentActivity) {
         .setSubtitle("Confirm it's you to proceed")
         .setAllowedAuthenticators(
           BiometricManager.Authenticators.BIOMETRIC_STRONG or
-            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            BiometricManager.Authenticators.DEVICE_CREDENTIAL,
         )
         .build()
 

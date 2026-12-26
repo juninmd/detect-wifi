@@ -116,7 +116,7 @@ class AntiTheftService :
           Log.w(TAG, "Critical Battery: $level%")
           context?.let { NotificationUtil.sendBatteryAlert(it, level) }
           telegramService.sendMessage(
-            "⚠️ LOW BATTERY WARNING: Security Device at $level%! Connect charger immediately."
+            "⚠️ LOW BATTERY WARNING: Security Device at $level%! Connect charger immediately.",
           )
           lowBatteryNotified = true
         } else if (isCharging || level > 15) {
@@ -496,7 +496,7 @@ class AntiTheftService :
         val location =
           locationManager.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
             ?: locationManager.getLastKnownLocation(
-              android.location.LocationManager.NETWORK_PROVIDER
+              android.location.LocationManager.NETWORK_PROVIDER,
             )
 
         location?.let {
@@ -595,7 +595,7 @@ class AntiTheftService :
         )
         .addAction(android.R.drawable.ic_menu_save, "Seguro", pendingSafeIntent)
         .setDeleteIntent(
-          pendingDisarmIntent
+          pendingDisarmIntent,
         ) // If dismissed, try to open app to ensure user sees it? Or just let it be.
         .setAutoCancel(false)
         .setOngoing(true) // Cannot be swiped away easily while alarming

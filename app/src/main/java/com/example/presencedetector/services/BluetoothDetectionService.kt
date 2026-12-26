@@ -83,29 +83,26 @@ open class BluetoothDetectionService(private val context: Context) {
     Log.i(TAG, "Starting Bluetooth scanning")
 
     // Launch processing loop
-    processingJob =
-      scope.launch {
-        for (result in scanResultsChannel) {
-          if (!isActive) break
-          processScanResult(result)
-        }
+    processingJob = scope.launch {
+      for (result in scanResultsChannel) {
+        if (!isActive) break
+        processScanResult(result)
       }
+    }
 
-    scanJob =
-      scope.launch {
-        while (isActive) {
-          performScan()
-          delay(SCAN_INTERVAL)
-        }
+    scanJob = scope.launch {
+      while (isActive) {
+        performScan()
+        delay(SCAN_INTERVAL)
       }
+    }
 
-    cleanupJob =
-      scope.launch {
-        while (isActive) {
-          cleanupOldDevices()
-          delay(5000) // Check for old devices every 5 seconds
-        }
+    cleanupJob = scope.launch {
+      while (isActive) {
+        cleanupOldDevices()
+        delay(5000) // Check for old devices every 5 seconds
       }
+    }
   }
 
   private fun hasBluetoothPermissions(): Boolean {

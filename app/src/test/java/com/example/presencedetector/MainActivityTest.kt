@@ -225,7 +225,7 @@ class MainActivityTest {
     val activity = controller.create().start().resume().get()
     val switchSmartMode =
       activity.findViewById<com.google.android.material.materialswitch.MaterialSwitch>(
-        R.id.switchSmartMode
+        R.id.switchSmartMode,
       )
 
     switchSmartMode.performClick()
@@ -242,7 +242,7 @@ class MainActivityTest {
     val activity = controller.create().start().resume().get()
     val switchSilentMode =
       activity.findViewById<com.google.android.material.materialswitch.MaterialSwitch>(
-        R.id.switchSilentMode
+        R.id.switchSilentMode,
       )
 
     switchSilentMode.performClick()

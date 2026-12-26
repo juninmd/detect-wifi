@@ -59,15 +59,15 @@ class AppLockSettingsActivity : AppCompatActivity() {
     super.onResume()
     binding.switchEnabled.isChecked = prefs.enabled
     binding.btnPin.setText(
-      if (prefs.pin == null) R.string.applock_set_pin else R.string.applock_change_pin
+      if (prefs.pin == null) R.string.applock_set_pin else R.string.applock_change_pin,
     )
     binding.tvService.setText(
       if (AccessStatus.isAccessibilityEnabled(this)) R.string.applock_service_on
-      else R.string.applock_service_off
+      else R.string.applock_service_off,
     )
     binding.tvIntruder.setText(
       if (AccessStatus.isDeviceAdminActive(this)) R.string.applock_intruder_on
-      else R.string.applock_intruder_off
+      else R.string.applock_intruder_off,
     )
   }
 
@@ -133,7 +133,7 @@ class AppLockSettingsActivity : AppCompatActivity() {
         .putExtra(
           DevicePolicyManager.EXTRA_ADD_EXPLANATION,
           getString(R.string.applock_intruder_explain),
-        )
+        ),
     )
   }
 }
