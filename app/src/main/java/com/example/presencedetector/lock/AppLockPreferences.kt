@@ -12,7 +12,8 @@ class AppLockPreferences(context: Context) : BasePreferences(context, PREF_NAME)
     private const val KEY_HASH = "pin_hash"
     private const val KEY_APPS = "protected_apps"
     private const val KEY_FAILED = "failed_attempts"
-    private const val KEY_LOCKED_UNTIL = "locked_until"
+    private const val KEY_LOCKED_AT = "locked_at_uptime"
+    private const val KEY_LOCKOUT = "lockout_ms"
   }
 
   override var enabled: Boolean
@@ -38,7 +39,11 @@ class AppLockPreferences(context: Context) : BasePreferences(context, PREF_NAME)
     get() = preferences.getInt(KEY_FAILED, 0)
     set(value) = preferences.edit().putInt(KEY_FAILED, value).apply()
 
-  override var lockedUntilMs: Long
-    get() = preferences.getLong(KEY_LOCKED_UNTIL, 0L)
-    set(value) = preferences.edit().putLong(KEY_LOCKED_UNTIL, value).apply()
+  override var lockedAtMs: Long
+    get() = preferences.getLong(KEY_LOCKED_AT, 0L)
+    set(value) = preferences.edit().putLong(KEY_LOCKED_AT, value).apply()
+
+  override var lockoutMs: Long
+    get() = preferences.getLong(KEY_LOCKOUT, 0L)
+    set(value) = preferences.edit().putLong(KEY_LOCKOUT, value).apply()
 }

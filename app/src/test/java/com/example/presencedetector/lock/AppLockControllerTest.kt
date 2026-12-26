@@ -12,7 +12,8 @@ private class StubStore : AppLockStore {
   override var pin: PinHasher.Hashed? = null
   override var protectedApps: Set<String> = setOf(BANK)
   override var failedAttempts = 0
-  override var lockedUntilMs = 0L
+  override var lockedAtMs = 0L
+  override var lockoutMs = 0L
 }
 
 private const val BANK = "com.nu.production"
@@ -89,6 +90,26 @@ class AppLockControllerTest {
     assertEquals(0L, controller.lockoutRemainingMs())
     repeat(2) { controller.submit(BANK, "0000") }
     assertEquals(60_000L, (controller.submit(BANK, "0000") as Result.Locked).remainingMs)
+  }
+
+  @Test
+  fun `a reboot restarts the lockout instead of ending it`() {
+    repeat(3) { controller.submit(BANK, "0000") }
+    now = 5_000 // the clock counts from boot
+    assertEquals(30_000L, (controller.submit(BANK, "1234") as Result.Locked).remainingMs)
+    now += 29_999
+    assertTrue(controller.submit(BANK, "1234") is Result.Locked)
+    now += 1
+    assertEquals(Result.Unlocked, controller.submit(BANK, "1234"))
+  }
+
+  @Test
+  fun `a lockout already served does not come back after a reboot`() {
+    repeat(3) { controller.submit(BANK, "0000") }
+    now += 30_000
+    assertEquals(0L, controller.lockoutRemainingMs())
+    now = 5_000
+    assertEquals(0L, controller.lockoutRemainingMs())
   }
 
   @Test

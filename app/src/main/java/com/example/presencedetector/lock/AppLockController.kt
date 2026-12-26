@@ -5,10 +5,13 @@ package com.example.presencedetector.lock
  *
  * Repeated mistakes lock the PIN pad with a growing delay and flag the attempt as an intrusion so
  * the caller can take a photo and alert the owner.
+ *
+ * [clock] must be milliseconds since boot, never the date: whoever holds the phone can change the
+ * date and would skip the lockout.
  */
 class AppLockController(
   private val store: AppLockStore,
-  private val clock: () -> Long = System::currentTimeMillis,
+  private val clock: () -> Long,
   private val graceMs: Long = GRACE_MS,
   private val maxAttempts: Int = MAX_ATTEMPTS,
 ) {
@@ -44,7 +47,17 @@ class AppLockController(
 
   fun clearGrace() = unlockedAt.clear()
 
-  fun lockoutRemainingMs() = (store.lockedUntilMs - clock()).coerceAtLeast(0)
+  fun lockoutRemainingMs(): Long {
+    if (store.lockoutMs == 0L) return 0
+    val now = clock()
+    // The clock restarts at zero on boot. The wait starts over instead of being forgiven.
+    if (now < store.lockedAtMs) store.lockedAtMs = now
+    val remaining = store.lockedAtMs + store.lockoutMs - now
+    if (remaining > 0) return remaining
+    // Served: forget it, so a later reboot does not bring it back.
+    store.lockoutMs = 0
+    return 0
+  }
 
   fun setPin(pin: String): Boolean {
     if (!isValidPin(pin)) return false
@@ -72,7 +85,8 @@ class AppLockController(
     if (attempts % maxAttempts == 0) {
       val batches = attempts / maxAttempts
       val delay = (BASE_LOCKOUT_MS shl (batches - 1).coerceAtMost(6)).coerceAtMost(MAX_LOCKOUT_MS)
-      store.lockedUntilMs = clock() + delay
+      store.lockedAtMs = clock()
+      store.lockoutMs = delay
       return Result.Locked(delay, report = true)
     }
     return Result.Wrong(attempts, remaining, attempts >= REPORT_AFTER)
@@ -80,7 +94,7 @@ class AppLockController(
 
   private fun resetAttempts() {
     store.failedAttempts = 0
-    store.lockedUntilMs = 0
+    store.lockoutMs = 0
   }
 
   private fun isValidPin(pin: String) = pin.length in MIN_PIN..MAX_PIN && pin.all { it.isDigit() }
